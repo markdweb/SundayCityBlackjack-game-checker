@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 20% -10%, rgba(57, 230, 230, 0.06), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(242, 193, 78, 0.06), transparent 45%);
+  }
+  ::selection {
+    background: rgba(57, 230, 230, 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.cyan.400");
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
